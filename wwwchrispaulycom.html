@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chris Pauly | Systems, Hardware & Fatherhood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Copse&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #fbfbf9;
+      --bg-sidebar: #f5f4ef;
+      --bg-sidebar-hover: #eae8e1;
+      --bg-sidebar-active: #e3e0d5;
+      --bg-user-msg: #eeece5;
+      --text-main: #23201d;
+      --text-muted: #6b675e;
+      --text-sidebar: #4a473f;
+      --border-color: #e5e3da;
+      --accent: #cc785c;
+      --font-serif: 'Copse', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- SIDEBAR STYLING --- */
+    aside {
+      width: 270px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      padding: 0.875rem 0.75rem;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.25rem 0.5rem 1rem 0.5rem;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+
+    .brand-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--border-color);
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+    }
+
+    .sidebar-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-sidebar);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .sidebar-nav-btn:hover {
+      background-color: var(--bg-sidebar-hover);
+    }
+
+    .sidebar-section-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 1.25rem 0.5rem 0.4rem;
+    }
+
+    .nav-chat-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text-sidebar);
+      cursor: pointer;
+      font-weight: 500;
+      margin-bottom: 2px;
+      transition: background 0.15s;
+    }
+
+    .nav-chat-item:hover {
+      background-color: var(--bg-sidebar-hover);
+    }
+
+    .nav-chat-item.active {
+      background-color: var(--bg-sidebar-active);
+      color: var(--text-main);
+    }
+
+    .nav-chat-item::before {
+      content: "•";
+      color: var(--accent);
+      font-size: 1.2rem;
+      line-height: 0;
+    }
+
+    .fun-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text-sidebar);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .fun-link-item:hover {
+      background-color: var(--bg-sidebar-hover);
+      color: var(--text-main);
+      transform: translateX(2px);
+    }
+
+    .link-badge {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      background: #e5e3da;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      color: var(--text-muted);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.75rem;
+    }
+
+    .user-profile-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.4rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .footer-meta-copyright {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* --- MAIN CHAT AREA --- */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .top-nav {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-main);
+      z-index: 10;
+    }
+
+    .chat-title-dropdown {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .contact-btn {
+      background: var(--text-main);
+      color: var(--bg-main);
+      border: 1px solid var(--text-main);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: opacity 0.2s;
+    }
+
+    .contact-btn:hover {
+      opacity: 0.85;
+    }
+
+    .conversation-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.75rem 1rem 7.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      scroll-behavior: smooth;
+    }
+
+    .thread {
+      width: 100%;
+      max-width: 740px;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .chat-view {
+      display: none;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .chat-view.active-view {
+      display: flex;
+    }
+
+    /* Messages */
+    .user-message-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .user-bubble {
+      background-color: var(--bg-user-msg);
+      padding: 0.75rem 1.1rem;
+      border-radius: 18px 18px 4px 18px;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      max-width: 82%;
+      color: var(--text-main);
+    }
+
+    .response-row {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    /* --- AVATAR & HOVER TOOLTIP --- */
+    .avatar-wrapper {
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .bot-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-top: 2px;
+      border: 1px solid var(--border-color);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .avatar-wrapper:hover .bot-avatar {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .avatar-tooltip {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 8px);
+      background-color: #1f1e1b;
+      color: #f5f4ef;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      pointer-events: none;
+      transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(4px);
+      z-index: 50;
+    }
+
+    .avatar-tooltip::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 14px;
+      border-width: 4px;
+      border-style: solid;
+      border-color: #1f1e1b transparent transparent transparent;
+    }
+
+    .avatar-wrapper:hover .avatar-tooltip {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .response-body {
+      flex: 1;
+      font-size: 0.975rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .response-body p {
+      margin-bottom: 1rem;
+    }
+
+    .response-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Visual Media & Cards */
+    .chat-inline-image-card {
+      margin: 1.25rem 0;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .image-preview-box {
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(135deg, #2b2b28 0%, #1a1917 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #edece8;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .image-caption {
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+    }
+
+    .hobby-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+
+    .hobby-card h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hobby-card p {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.4;
+    }
+
+    /* Projects Showcase Style */
+    .project-showcase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      margin: 1.25rem 0;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-screenshot-link {
+      display: block;
+      width: 100%;
+      height: 240px;
+      background-color: #1a1917;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .project-screenshot {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.25s ease;
+    }
+
+    .project-screenshot-link:hover .project-screenshot {
+      transform: scale(1.02);
+    }
+
+    .project-details {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .project-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .project-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .project-title:hover {
+      color: var(--accent);
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .project-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .btn-live {
+      background: var(--text-main);
+      color: #ffffff;
+    }
+
+    .btn-live:hover {
+      opacity: 0.9;
+    }
+
+    .btn-repo {
+      background: var(--bg-sidebar);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-repo:hover {
+      background: var(--bg-sidebar-hover);
+    }
+
+    .project-description {
+      font-size: 0.88rem;
+      color: var(--text-sidebar);
+      line-height: 1.5;
+    }
+
+    .repo-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .repo-tag {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      background: var(--bg-sidebar);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .code-block {
+      background-color: #201e1b;
+      color: #edece8;
+      font-family: var(--font-mono);
+      font-size: 0.825rem;
+      border-radius: 6px;
+      padding: 1rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+      line-height: 1.5;
+      white-space: pre;
+    }
+
+    /* --- INPUT BAR COMPONENT --- */
+    .input-bar-container {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, rgba(251, 251, 249, 0) 0%, rgba(251, 251, 249, 1) 30%);
+      padding: 1.5rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .fake-input-box {
+      width: 100%;
+      max-width: 740px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: auto;
+    }
+
+    .fake-placeholder {
+      color: var(--text-muted);
+      font-size: 0.925rem;
+    }
+
+    .input-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .model-selector {
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--text-main);
+    }
+
+    .input-disclaimer {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      text-align: center;
+      pointer-events: auto;
+    }
+
+    /* --- MODAL POPUP --- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 32, 29, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .contact-modal {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 480px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .close-modal-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+    }
+
+    .modal-contact-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .email-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: opacity 0.15s;
+    }
+
+    .email-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LEFT SIDEBAR -->
+  <aside>
+    <div class="sidebar-header">
+      <a href="#" class="brand-identity">
+        <img class="brand-avatar" src="https://github.com/chrispauly.png" alt="Chris Pauly"
+          onerror="this.src='https://ui-avatars.com/api/?name=Chris+Pauly&background=cc785c&color=fff'" />
+        <span class="brand-name">Chris Pauly</span>
+      </a>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 6h16M4 12h16m-7 6h7" />
+      </svg>
+    </div>
+
+    <!-- Start Conversation Button -->
+    <button class="sidebar-nav-btn" onclick="openContactModal()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      <span>Start conversation</span>
+    </button>
+
+    <!-- Recent Projects Navigation -->
+    <button class="sidebar-nav-btn" onclick="switchView('projects')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="14" y="14" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
+      </svg>
+      <span>Recent Projects</span>
+    </button>
+
+    <div class="sidebar-section-title">Chat Threads</div>
+    <div class="nav-chat-item active" id="nav-bio" onclick="switchView('bio')">
+      Who is Chris Pauly?
+    </div>
+    <div class="nav-chat-item" id="nav-projects" onclick="switchView('projects')">
+      Recent Projects
+    </div>
+
+    <div class="sidebar-section-title">Files & Links</div>
+    <a class="fun-link-item" href="./resume-chrispauly.pdf" target="_blank" rel="noopener">
+      <span>📄 Resume / CV</span>
+      <span class="link-badge">PDF</span>
+    </a>
+    <a class="fun-link-item" href="https://github.com/chrispauly" target="_blank" rel="noopener">
+      <span>💻 Code Vault (GitHub)</span>
+      <span class="link-badge">chrispauly</span>
+    </a>
+    <a class="fun-link-item" href="https://chrispauly.blogspot.com" target="_blank" rel="noopener">
+      <span>📜 Analog Archive (Blog)</span>
+      <span class="link-badge">blogspot</span>
+    </a>
+    <a class="fun-link-item" href="https://www.linkedin.com/in/christopherpauly/" target="_blank" rel="noopener">
+      <span>💼 Network Signal (LinkedIn)</span>
+      <span class="link-badge">connect</span>
+    </a>
+
+    <div class="sidebar-footer">
+      <div class="user-profile-badge">
+        <div class="footer-meta">
+          <span class="footer-meta-copyright">www.chrispauly.com &copy; <span id="current-year">2026</span></span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CHAT PANEL -->
+  <main>
+    <div class="top-nav">
+      <div class="chat-title-dropdown">
+        <span id="header-thread-title">Who is Chris Pauly?</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </div>
+      <button class="contact-btn" onclick="openContactModal()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+          <polyline points="22,6 12,13 2,6" />
+        </svg>
+        <span>Say Hello</span>
+      </button>
+    </div>
+
+    <div class="conversation-container">
+      <div class="thread">
+
+        <!-- VIEW 1: BIO & SUMMARY -->
+        <div id="view-bio" class="chat-view active-view">
+          <!-- User Prompt 1 -->
+          <div class="user-message-row">
+            <div class="user-bubble">
+              Can you summarize who Chris Pauly is, what he builds, and what he’s into outside of work?
+            </div>
+          </div>
+
+          <!-- Bot Response 1 -->
+          <div class="response-row">
+            <div class="avatar-wrapper" onclick="openContactModal()">
+              <img class="bot-avatar" src="https://github.com/chrispauly.png" alt="Chris Pauly"
+                onerror="this.src='https://ui-avatars.com/api/?name=CP&background=cc785c&color=fff'" />
+              <div class="avatar-tooltip">Hi, I'm Chris. Click here to contact me.</div>
+            </div>
+            <div class="response-body">
+              <p>
+                <strong>Chris Pauly</strong> is an experienced software systems architect, hardware tinkerer, and proud
+                father of twins with over two decades of engineering experience but only eight years of parenting. He
+                specializes in distributed architectures, caching layers, robust backend systems, and containerized
+                CI/CD pipelines. He can also be found biking with his kids or losing to them in a challenging game of
+                Uno.
+              </p>
+
+              <!-- Profile / Workbench Card -->
+              <div class="chat-inline-image-card">
+                <div class="image-preview-box">
+                  <img src="https://github.com/chrispauly.png"
+                    style="width: 84px; height: 84px; border-radius: 50%; border: 2px solid #e5e3da; margin-bottom: 0.5rem;"
+                    onerror="this.style.display='none'" />
+                  <span>// VERONA, WI • LAT 42.9908° N, LON 89.5332° W</span>
+                  <span style="font-size: 0.75rem; color: #a09d94;">Software Architect • Dad • Maker</span>
+                </div>
+                <div class="image-caption">
+                  Active in .NET microservices, 3D printing custom brackets, tuning SDR radio frequencies, and raising
+                  8-year-old twins.
+                </div>
+              </div>
+
+              <p>
+                Beyond enterprise pipelines, here is a breakdown of his primary focus areas and workbench hobbies:
+              </p>
+
+              <div class="hobbies-grid">
+                <div class="hobby-card">
+                  <h4>🔐 Security & Hacking</h4>
+                  <p>Exploring isolation sandboxes, reverse engineering protocols, testing DMZ boundaries, and analyzing
+                    wireless packets.</p>
+                </div>
+                <div class="hobby-card">
+                  <h4>📻 Radio & SDR Tech</h4>
+                  <p>Licensed General Class Operator. Tuning software-defined radios, packet telemetry, and antenna
+                    builds.</p>
+                </div>
+                <div class="hobby-card">
+                  <h4>🏠 Smart Home & Automation</h4>
+                  <p>Designing local-first IoT sensor networks, smart integrations, and micro-controller automation
+                    across the home.</p>
+                </div>
+                <div class="hobby-card">
+                  <h4>🖨️ 3D Printing & Fab</h4>
+                  <p>Rapidly prototyping functional hardware mounts, custom PCB enclosures, and bespoke repair parts.
+                  </p>
+                </div>
+                <div class="hobby-card">
+                  <h4>👨‍👧‍👦 Fatherhood Lab</h4>
+                  <p>Raising 8-year-old twins and learning alongside them daily through robotics kits, hands-on science
+                    experiments, and relentless questions.</p>
+                </div>
+                <div class="hobby-card">
+                  <h4>💻 Distributed Architecture</h4>
+                  <p>Experimenting with Docker containerization, asynchronous service buses, and headless web
+                    deployments.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Prompt 2 -->
+          <div class="user-message-row">
+            <div class="user-bubble">
+              What is his core philosophy when building systems or tinkering?
+            </div>
+          </div>
+
+          <!-- Bot Response 2 -->
+          <div class="response-row">
+            <div class="avatar-wrapper" onclick="openContactModal()">
+              <img class="bot-avatar" src="https://github.com/chrispauly.png" alt="Chris Pauly"
+                onerror="this.src='https://ui-avatars.com/api/?name=CP&background=cc785c&color=fff'" />
+              <div class="avatar-tooltip">Hi, I'm Chris. Click here to contact me.</div>
+            </div>
+            <div class="response-body">
+              <p>
+                Whether designing high-throughput data jobs or flashing firmware on an ESP32, his approach is defined by
+                deep curiosity and rigorous automation:
+              </p>
+              <div class="code-block">const ethos = {
+                curiosity: "Understand how the protocol works at the byte level",
+                engineering: "Decouple dependencies, isolate failures, and cache intelligently",
+                dailyDriver: "If it's repetitive, automate it. If it's a black box, take it apart.",
+                parenting: "Encourage questions, embrace failed experiments, build together, and enjoy every moment!"
+                };</div>
+              <p>
+                Click <strong>"Recent Projects"</strong> on the left to explore live builds and code, or send a message
+                to connect.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: RECENT PROJECTS -->
+        <div id="view-projects" class="chat-view">
+          <div class="user-message-row">
+            <div class="user-bubble">
+              Can you walk me through Chris's recent web and software projects?
+            </div>
+          </div>
+
+          <div class="response-row">
+            <div class="avatar-wrapper" onclick="openContactModal()">
+              <img class="bot-avatar" src="https://github.com/chrispauly.png" alt="Chris Pauly"
+                onerror="this.src='https://ui-avatars.com/api/?name=CP&background=cc785c&color=fff'" />
+              <div class="avatar-tooltip">Hi, I'm Chris. Click here to contact me.</div>
+            </div>
+            <div class="response-body">
+              <p>
+                Here are two featured web and system projects created and maintained by Chris, featuring daily automated
+                ingestion and decoupled web architectures:
+              </p>
+
+              <div class="project-showcase-list">
+
+                <!-- Project 1: VFOTD -->
+                <div class="project-card">
+                  <a class="project-screenshot-link" href="https://fotd.chrispauly.com/" target="_blank" rel="noopener">
+                    <img class="project-screenshot" src="./fotd.webp" alt="VFOTD - Feature of the Day Screenshot"
+                      loading="lazy" />
+                  </a>
+                  <div class="project-details">
+                    <div class="project-header-row">
+                      <a class="project-title" href="https://fotd.chrispauly.com/" target="_blank" rel="noopener">
+                        vfotd (Feature of the Day)
+                      </a>
+                      <div class="project-actions">
+                        <a class="project-btn btn-live" href="https://fotd.chrispauly.com/" target="_blank"
+                          rel="noopener">
+                          <span>Live Site</span>
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+                          </svg>
+                        </a>
+                        <a class="project-btn btn-repo" href="https://github.com/chrispauly/vfotd" target="_blank"
+                          rel="noopener">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                          </svg>
+                          <span>Repository</span>
+                        </a>
+                      </div>
+                    </div>
+                    <p class="project-description">
+                      A lightweight, automated daily spotlight engine that fetches, indexes, and delivers fresh featured
+                      content on a timed schedule. Designed with a clean frontend and reliable background ingestion
+                      workflow.
+                    </p>
+                    <div class="repo-tags">
+                      <span class="repo-tag">Web Application</span>
+                      <span class="repo-tag">Automation</span>
+                      <span class="repo-tag">Scheduled Delivery</span>
+                      <span class="repo-tag">Open Source</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Project 2: alt911.com -->
+                <div class="project-card">
+                  <a class="project-screenshot-link" href="https://www.alt911.com/" target="_blank" rel="noopener">
+                    <img class="project-screenshot" src="./alt911.webp" alt="alt911.com Screenshot" loading="lazy" />
+                  </a>
+                  <div class="project-details">
+                    <div class="project-header-row">
+                      <a class="project-title" href="https://www.alt911.com/" target="_blank" rel="noopener">
+                        alt911.com
+                      </a>
+                      <div class="project-actions">
+                        <a class="project-btn btn-live" href="https://www.alt911.com/" target="_blank" rel="noopener">
+                          <span>Live Site</span>
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+                          </svg>
+                        </a>
+                        <a class="project-btn btn-repo" href="https://github.com/chrispauly/alt911.com" target="_blank"
+                          rel="noopener">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                          </svg>
+                          <span>Repository</span>
+                        </a>
+                      </div>
+                    </div>
+                    <p class="project-description">
+                      A high-availability web platform and emergency resource portal built on top of Cloudflare DNS and
+                      static edge hosting, ensuring continuous uptime and rapid response delivery under heavy load.
+                    </p>
+                    <div class="repo-tags">
+                      <span class="repo-tag">Edge Hosting</span>
+                      <span class="repo-tag">Cloudflare</span>
+                      <span class="repo-tag">High Availability</span>
+                      <span class="repo-tag">Responsive UI</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BOTTOM INPUT BAR -->
+    <div class="input-bar-container">
+      <div class="fake-input-box" onclick="openContactModal()">
+        <span class="fake-placeholder">Ask Chris a question or say hello...</span>
+        <div class="input-controls">
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </div>
+          <div style="display: flex; gap: 1rem; align-items: center;">
+            <div class="model-selector">
+              <span>ChrisPauly 5.0</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="input-disclaimer">
+        Interactive portfolio for Chris Pauly • Verona, WI
+      </div>
+    </div>
+  </main>
+
+  <!-- POPUP CONTACT MODAL -->
+  <div class="modal-overlay" id="contact-modal" onclick="closeModalOnOutsideClick(event)">
+    <div class="contact-modal">
+      <div class="modal-header">
+        <h3>Say Hello</h3>
+        <button class="close-modal-btn" onclick="closeContactModal()">&times;</button>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">
+        Want to talk distributed architecture, ask about a project, share a 3D print file, or discuss engineering roles?
+        Drop a direct line below.
+      </p>
+
+      <div class="modal-contact-card">
+        <div><strong>Location:</strong> Verona, WI</div>
+        <div><strong>Email:</strong> capauly@uwalumni.com</div>
+      </div>
+
+      <a class="email-btn" href="mailto:capauly@uwalumni.com?subject=Hello%20Chris%20Pauly%20-%20From%20Your%20Website">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+          <polyline points="22,6 12,13 2,6" />
+        </svg>
+        Send Email to Chris
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Automatically update the footer year
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearSpan = document.getElementById('current-year');
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+    });
+
+    function switchView(viewName) {
+      document.querySelectorAll('.chat-view').forEach(el => el.classList.remove('active-view'));
+      document.querySelectorAll('.nav-chat-item').forEach(el => el.classList.remove('active'));
+
+      if (viewName === 'projects') {
+        document.getElementById('view-projects').classList.add('active-view');
+        document.getElementById('nav-projects').classList.add('active');
+        document.getElementById('header-thread-title').innerText = 'Recent Projects';
+      } else {
+        document.getElementById('view-bio').classList.add('active-view');
+        document.getElementById('nav-bio').classList.add('active');
+        document.getElementById('header-thread-title').innerText = 'Who is Chris Pauly?';
+      }
+    }
+
+    function openContactModal() {
+      document.getElementById('contact-modal').classList.add('active');
+    }
+
+    function closeContactModal() {
+      document.getElementById('contact-modal').classList.remove('active');
+    }
+
+    function closeModalOnOutsideClick(e) {
+      if (e.target.id === 'contact-modal') {
+        closeContactModal();
+      }
+    }
+  </script>
+</body>
+
+</html>
